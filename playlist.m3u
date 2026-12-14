@@ -25,3 +25,61 @@ https://iptv-nexus-xtream.bulutworks.dev/play/427.m3u8
 https://iptv-nexus-xtream.bulutworks.dev/play/428.m3u8
 #EXTINF:-1 tvg-id="M3UWorld4K.bd" tvg-name="M3U World 4K" tvg-logo="https://i.imgur.com/9V6lrgV.png" tvg-country="BD" tvg-language="ben" tvg-chno="10657" group-title="Documentary",M3U World 4K
 https://iptv-nexus-xtream.bulutworks.dev/play/10657.m3u8
+
+# Added channels — direct HLS sources
+#EXTINF:-1 tvg-id="AndPictureHD" tvg-name="AndPicture HD" group-title="Entertainment",AndPicture HD
+https://media.amarnet.net/AndPictureHD/index.m3u8
+#EXTINF:-1 tvg-id="ASportsHD" tvg-name="A Sports HD" group-title="Sports",A Sports HD
+https://media.amarnet.net/ASportsHD/index.m3u8
+#EXTINF:-1 tvg-id="BeINSports1" tvg-name="BeIN Sports 1" group-title="Sports",BeIN Sports 1
+https://media.amarnet.net/Bein_Sports_1/index.m3u8
+#EXTINF:-1 tvg-id="CartoonNetwork" tvg-name="Cartoon Network" group-title="Kids",Cartoon Network
+https://media.amarnet.net/cartoon_Network/index.m3u8
+#EXTINF:-1 tvg-id="ColorsBanglaHD" tvg-name="Colors Bangla HD" group-title="Entertainment",Colors Bangla HD
+https://media.amarnet.net/COLORS_BANGLA_HD/index.m3u8
+#EXTINF:-1 tvg-id="ColorsHD" tvg-name="Colors HD" group-title="Entertainment",Colors HD
+https://media.amarnet.net/Colors_HD/index.m3u8
+#EXTINF:-1 tvg-id="SET" tvg-name="SET" group-title="Entertainment",SET
+https://media.amarnet.net/SET/index.m3u8
+#EXTINF:-1 tvg-id="SonyMaxHD" tvg-name="Sony Max HD" group-title="Movies",Sony Max HD
+https://media.amarnet.net/sonymaxhd/index.m3u8
+#EXTINF:-1 tvg-id="StarGold" tvg-name="Star Gold" group-title="Movies",Star Gold
+https://media.amarnet.net/STAR_Gold/index.m3u8
+#EXTINF:-1 tvg-id="ZCinemaHD" tvg-name="Z Cinema HD" group-title="Movies",Z Cinema HD
+https://media.amarnet.net/Z_Cinema_HD/index.m3u8
+#EXTINF:-1 tvg-id="NickJr" tvg-name="Nick Jr" group-title="Kids",Nick Jr
+https://media.amarnet.net/Nick_JR/index.m3u8
+#EXTINF:-1 tvg-id="ChannelI" tvg-name="Channel i" group-title="Bangladesh",Channel i
+https://media.amarnet.net/Channel_I/index.m3u8
+#EXTINF:-1 tvg-id="EkattorTV" tvg-name="Ekattor TV" group-title="Bangladesh",Ekattor TV
+https://media.amarnet.net/Ekattor_TV/index.m3u8
+#EXTINF:-1 tvg-id="GSeries" tvg-name="G Series" group-title="Entertainment",G Series
+https://media.amarnet.net/G_series/index.m3u8
+#EXTINF:-1 tvg-id="GaziTVAmarNet" tvg-name="Gazi TV (AmarNet)" group-title="Sports",Gazi TV (AmarNet)
+https://media.amarnet.net/GAZI_TV/index.m3u8
+#EXTINF:-1 tvg-id="IndependentTV" tvg-name="Independent TV" group-title="Bangladesh",Independent TV
+https://media.amarnet.net/Independent_TV/index.m3u8
+#EXTINF:-1 tvg-id="MaasrangaHD" tvg-name="Maasranga HD" group-title="Bangladesh",Maasranga HD
+https://media.amarnet.net/MAASRANGA_HD/index.m3u8
+#EXTINF:-1 tvg-id="NTV" tvg-name="NTV" group-title="Bangladesh",NTV
+https://media.amarnet.net/NTV/index.m3u8
+#EXTINF:-1 tvg-id="SomoyTV" tvg-name="Somoy TV" group-title="Bangladesh",Somoy TV
+https://media.amarnet.net/SOMOY_TV/index.m3u8
+#EXTINF:-1 tvg-id="Enter10" tvg-name="Enter10" group-title="Entertainment",Enter10
+https://media.amarnet.net/ENTER10/index.m3u8
+#EXTINF:-1 tvg-id="JalshaMovies" tvg-name="Jalsha Movies" group-title="Movies",Jalsha Movies
+https://media.amarnet.net/Jalsha_Movies/index.m3u8
+#EXTINF:-1 tvg-id="SangeetBangla" tvg-name="Sangeet Bangla" group-title="Music",Sangeet Bangla
+https://media.amarnet.net/Sangeet_Bangla/index.m3u8
+#EXTINF:-1 tvg-id="SonyAAT" tvg-name="Sony AAT" group-title="Entertainment",Sony AAT
+https://media.amarnet.net/SONY_AAT/index.m3u8
+#EXTINF:-1 tvg-id="StarJalsha" tvg-name="Star Jalsha" group-title="Entertainment",Star Jalsha
+https://media.amarnet.net/STAR_Jalsha/index.m3u8
+#EXTINF:-1 tvg-id="ZeeBanglaCinema" tvg-name="Zee Bangla Cinema" group-title="Movies",Zee Bangla Cinema
+https://media.amarnet.net/Zee_Bangla_Cinema/index.m3u8
+#EXTINF:-1 tvg-id="ZeeBanglaHD" tvg-name="Zee Bangla HD" group-title="Entertainment",Zee Bangla HD
+https://media.amarnet.net/ZEE_BANGLA_HD/index.m3u8
+#EXTINF:-1 tvg-id="Goldmines" tvg-name="Goldmines" group-title="Movies",Goldmines
+https://streams.tangotv.in/GOLDMINES/ORIGIN/index.m3u8
+#EXTINF:-1 tvg-id="SamiTVWeb" tvg-name="Sami TV Web" group-title="Bangladesh",Sami TV Web
+https://bdix.ottking.top:8082/Sami-TV-Web/tracks-v1a1/mono.m3u8
