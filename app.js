@@ -1,18 +1,19 @@
-// Kafi TV — lightweight channel browser and HLS player.
+// Kafi TV — channels loaded from the supplied Playlist.m3u data.
 const channels = [
-  ['news-one','News One','News','N1','#27465a',''],
-  ['world-news','World News','News','WN','#254b45',''],
-  ['sports-live','Sports Live','Sports','SL','#493b2c',''],
-  ['arena-sports','Arena Sports','Sports','AS','#3e3455',''],
-  ['star-entertainment','Star Entertainment','Entertainment','SE','#533b51',''],
-  ['music-box','Music Box','Entertainment','MB','#4c3d2b',''],
-  ['kids-zone','Kids Zone','Kids','KZ','#38513e',''],
-  ['toon-world','Toon World','Kids','TW','#3d465f',''],
-  ['cinema-plus','Cinema Plus','Movies','CP','#553a39',''],
-  ['movie-house','Movie House','Movies','MH','#394958',''],
-  ['daily-report','Daily Report','News','DR','#4a4933',''],
-  ['goal-zone','Goal Zone','Sports','GZ','#31513f','']
-].map(([id,name,category,initial,color,stream])=>({id,name,category,initial,color,stream}));
+  {id:'ananda-tv',name:'Ananda TV',category:'Entertainment',logo:'https://i.imgur.com/jkbo7Qe.png',stream:'https://iptv-nexus-xtream.bulutworks.workers.dev/play/402.m3u8'},
+  {id:'boishakhi-tv',name:'Boishakhi TV',category:'General',logo:'https://i.imgur.com/gxL05Y4.png',stream:'https://iptv-nexus-xtream.bulutworks.workers.dev/play/406.m3u8'},
+  {id:'channel-s',name:'Channel S',category:'Culture',logo:'https://www.channels.com.bd/storage/project_files/logo/2024-05-14a_n17156821814310.png',stream:'https://iptv-nexus-xtream.bulutworks.workers.dev/play/407.m3u8'},
+  {id:'ekushey-tv',name:'Ekushey TV',category:'News',logo:'https://i.imgur.com/lRpkGHj.png',stream:'https://iptv-nexus-xtream.bulutworks.dev/play/411.m3u8'},
+  {id:'gazi-tv',name:'Gazi TV',category:'General',logo:'https://i.imgur.com/2Lzhiq6.png',stream:'https://iptv-nexus-xtream.bulutworks.dev/play/412.m3u8'},
+  {id:'madani-channel-bangla',name:'Madani Channel Bangla',category:'Religious',logo:'https://i.imgur.com/vIJTVia.png',stream:'https://iptv-nexus-xtream.bulutworks.dev/play/415.m3u8'},
+  {id:'matribhumi-tv',name:'Matribhumi TV',category:'Other',logo:'https://www.jagobd.com/wp-content/uploads/2024/10/matribhumi.jpg',stream:'https://iptv-nexus-xtream.bulutworks.dev/play/416.m3u8'},
+  {id:'movie-bangla',name:'Movie Bangla',category:'Movies',logo:'https://www.jagobd.com/wp-content/uploads/2016/02/moviebangla.jpg?x50681',stream:'https://iptv-nexus-xtream.bulutworks.dev/play/417.m3u8'},
+  {id:'my-tv',name:'My TV',category:'General',logo:'https://i.imgur.com/475qK5T.png',stream:'https://iptv-nexus-xtream.bulutworks.dev/play/418.m3u8'},
+  {id:'rajdhani-tv',name:'Rajdhani TV',category:'General',logo:'https://i.imgur.com/MBm2gPz.jpeg',stream:'https://iptv-nexus-xtream.bulutworks.dev/play/423.m3u8'},
+  {id:'t-sports',name:'T Sports',category:'Sports',logo:'https://i.imgur.com/2JzlorD.png',stream:'https://iptv-nexus-xtream.bulutworks.dev/play/427.m3u8'},
+  {id:'vokta-tv',name:'Vokta TV',category:'General',logo:'https://i.imgur.com/szAGBCU.png',stream:'https://iptv-nexus-xtream.bulutworks.dev/play/428.m3u8'},
+  {id:'m3u-world-4k',name:'M3U World 4K',category:'Documentary',logo:'https://i.imgur.com/9V6lrgV.png',stream:'https://iptv-nexus-xtream.bulutworks.dev/play/10657.m3u8'}
+];
 
 const $ = id => document.getElementById(id);
 const video = $('video');
@@ -20,6 +21,13 @@ const state = { category:'All', query:'', selected:null, hls:null };
 
 function safe(value) {
   return String(value).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+}
+
+function renderFilters() {
+  const categories = ['All', ...new Set(channels.map(channel => channel.category))];
+  $('filters').innerHTML = categories.map(category =>
+    `<button type="button" data-filter="${safe(category)}" class="${state.category === category ? 'active' : ''}">${safe(category)}</button>`
+  ).join('');
 }
 
 function filteredChannels() {
@@ -34,7 +42,7 @@ function render() {
   const items = filteredChannels();
   $('grid').innerHTML = items.map(channel => `
     <button class="card ${state.selected === channel.id ? 'selected' : ''}" type="button" data-id="${safe(channel.id)}">
-      <i class="logo" style="background:linear-gradient(145deg,${channel.color},#17232b)">${safe(channel.initial)}</i>
+      <i class="logo"><img src="${safe(channel.logo)}" alt="" loading="lazy" onerror="this.style.display='none';this.parentElement.textContent='${safe(channel.name.slice(0,2).toUpperCase())}'"></i>
       <span class="meta"><b>${safe(channel.name)}</b><small>${safe(channel.category)}</small></span>
       <span class="card-play">▶</span>
     </button>
@@ -78,14 +86,9 @@ function chooseChannel(id) {
   $('playingTitle').textContent = channel.name;
   $('playerName').textContent = channel.name;
   $('playerCategory').textContent = channel.category;
-  $('playerLogo').textContent = channel.initial;
+  $('playerLogo').innerHTML = `<img src="${safe(channel.logo)}" alt="" onerror="this.remove();document.getElementById('playerLogo').textContent='K'">`;
   stopCurrentStream();
-  if (channel.stream) {
-    playStream(channel.stream);
-  } else {
-    $('placeholder').classList.remove('hidden');
-    $('status').textContent = 'Stream URL is not connected for this channel yet.';
-  }
+  playStream(channel.stream);
   render();
   $('playerSection').scrollIntoView({behavior:'smooth', block:'start'});
 }
@@ -93,9 +96,7 @@ function chooseChannel(id) {
 function setCategory(category) {
   state.category = category;
   $('listTitle').textContent = category === 'All' ? 'All Channels' : category + ' Channels';
-  document.querySelectorAll('[data-filter]').forEach(button =>
-    button.classList.toggle('active', button.dataset.filter === category)
-  );
+  renderFilters();
   render();
 }
 
@@ -137,5 +138,5 @@ video.addEventListener('error', () => {
   if (state.selected) $('status').textContent = 'Playback error. The stream may be offline or blocked.';
 });
 
+renderFilters();
 render();
-// Add real playlist entries to the channels array: each stream value must be a playable HLS URL.
