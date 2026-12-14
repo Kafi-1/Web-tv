@@ -5,7 +5,28 @@ function closeSettings(){$('settingsBackdrop').classList.add('hidden')}
 function quickControl(kind){const isVolume=kind==='volume';$('quickTitle').textContent=isVolume?'Volume':'Brightness';$('quickSlider').min=isVolume?'0':'50';$('quickSlider').max=isVolume?'100':'150';$('quickSlider').value=isVolume?(video.muted?0:Math.round(video.volume*100)):state.brightness;$('quickValue').textContent=$('quickSlider').value+'%';$('quickPanel').classList.remove('hidden');$('moreMenu').classList.add('hidden');$('quickPanel').dataset.kind=kind}
 function applyQuick(value){const kind=$('quickPanel').dataset.kind;if(kind==='volume'){video.volume=value/100;video.muted=value===0;$('muteBtn').textContent=value===0?'🔇':'🔊';state.volume=value;if(readStore('kafi-tv-remember-volume',true))writeStore('kafi-tv-volume',value);$('defaultVolume').value=value;$('defaultVolumeValue').textContent=value+'%'}else{state.brightness=value;video.style.filter='brightness('+value+'%)';writeStore('kafi-tv-brightness',value);$('defaultBrightness').value=value;$('defaultBrightnessValue').textContent=value+'%'}$('quickValue').textContent=value+'%'}
 async function togglePiP(){try{if(document.pictureInPictureElement)await document.exitPictureInPicture();else if(document.pictureInPictureEnabled&&video.requestPictureInPicture)await video.requestPictureInPicture();else setStatus('Picture-in-Picture is not supported by this browser/device.')}catch(e){setStatus('Could not start Picture-in-Picture: '+e.message)}}
-function toggleFullscreen(){const target=$('playerShell');if(document.fullscreenElement)document.exitFullscreen?.();else if(target.requestFullscreen)target.requestFullscreen();else if(video.webkitEnterFullscreen)video.webkitEnterFullscreen()}
+async function toggleFullscreen(){
+ const target=$('playerShell');
+ try{
+  if(document.fullscreenElement){
+   await document.exitFullscreen();
+   return;
+  }
+  if(target.requestFullscreen){
+   await target.requestFullscreen();
+   if(screen.orientation&&screen.orientation.lock){
+    try{await screen.orientation.lock('landscape')}catch(e){/* Orientation lock is browser/device dependent. */}
+   }
+  }else if(video.webkitEnterFullscreen){
+   video.webkitEnterFullscreen();
+  }
+ }catch(e){setStatus('Fullscreen is not available in this browser.')}
+}
+document.addEventListener('fullscreenchange',()=>{
+ if(!document.fullscreenElement&&screen.orientation&&screen.orientation.unlock){
+  try{screen.orientation.unlock()}catch(e){}
+ }
+});
 function togglePlay(){if(!state.selected)return;if(video.paused){if(video.readyState===0&&state.hls){state.hls.startLoad();setStatus('Reconnecting stream…')}startPlayback()}else video.pause()}
 function setAspect(){state.aspect=state.aspect==='contain'?'cover':state.aspect==='cover'?'fill':'contain';video.style.objectFit=state.aspect;const btn=$('moreMenu').querySelector('[data-action="aspect"]');btn.querySelector('span').textContent='Aspect ratio: '+state.aspect[0].toUpperCase()+state.aspect.slice(1)}
 function stepChannel(direction){const idx=state.channels.findIndex(c=>c.id===state.selected);const next=(idx+direction+state.channels.length)%state.channels.length;if(state.channels.length)chooseChannel(state.channels[next].id)}
