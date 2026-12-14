@@ -157,3 +157,155 @@ footer{margin-top:42px;padding:19px 3px;color:#7f9087}
 }
 @media(hover:none){.channel-card:hover{transform:none}.icon-btn:hover,.video-icon:hover{transform:none}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+
+
+/* ===== Cinematic, responsive player UI ===== */
+.player-section{
+  padding:clamp(12px,2vw,20px);
+  border:1px solid #b6f2c92b;
+  border-radius:22px;
+  background:radial-gradient(ellipse at 50% 0%,#244b3540,transparent 58%),linear-gradient(145deg,#111f1b,#0c141b 72%);
+  box-shadow:0 26px 75px #0008,inset 0 1px #ffffff0a;
+}
+.player-heading{padding:2px 4px 15px}
+.now-label{gap:10px;font-size:10px;letter-spacing:1.7px}
+.now-label i{box-shadow:0 0 0 5px #ff5b6515,0 0 13px #ff5b6580}
+.player-shell{
+  isolation:isolate;
+  aspect-ratio:16/9;
+  max-height:min(68vw,680px);
+  border:1px solid #ffffff20;
+  border-radius:16px;
+  background:#020405;
+  box-shadow:0 18px 48px #0009,inset 0 0 0 1px #ffffff08;
+}
+.player-shell video{z-index:1}
+.player-overlay{
+  z-index:3;
+  background:radial-gradient(ellipse at 50% 48%,#13231dc9 0%,#07100c70 42%,transparent 76%);
+  backdrop-filter:blur(1.5px);
+}
+.player-overlay strong{font:650 clamp(14px,2vw,18px) var(--display);letter-spacing:.01em}
+.player-overlay p{font-size:clamp(10px,1.2vw,12px);color:#c0cdc5}
+.overlay-play{
+  width:58px;height:58px;margin-bottom:15px;
+  border:1px solid #b6f2c999;border-radius:19px;
+  background:linear-gradient(145deg,#b6f2c926,#b6f2c908);
+  color:#c7f7d5;font-size:20px;
+  box-shadow:0 10px 35px #0006,0 0 0 8px #b6f2c10a;
+}
+.loading-spinner{height:34px;margin-bottom:15px}
+.loading-spinner span{width:8px;height:8px}
+.video-top-controls{
+  top:14px;right:14px;gap:9px;
+  opacity:1;
+}
+.video-icon{
+  width:38px;height:38px;
+  border:1px solid #ffffff2b;border-radius:12px;
+  background:#08110fd9;color:#f2faf4;
+  box-shadow:0 5px 18px #0005;
+  backdrop-filter:blur(14px);
+  font-size:16px;
+}
+.video-icon:active,.control-main:active{transform:scale(.94)}
+.custom-controls{
+  right:0;bottom:0;left:0;
+  padding:48px 18px 17px;
+  background:linear-gradient(180deg,transparent 0%,#050908a8 36%,#050908f2 100%);
+}
+.progress-row{gap:12px;margin-bottom:13px}
+.live-track{height:3px;background:#ffffff38;overflow:hidden}
+.live-track i{width:100%;background:linear-gradient(90deg,#5cc888,#c0f5d0);box-shadow:0 0 12px #8ee6ae66}
+.control-row{gap:11px;min-height:42px}
+.control-main{
+  width:42px;height:42px;flex:none;
+  border:1px solid #d8ffe366;border-radius:14px;
+  background:linear-gradient(145deg,#c5f7d4,#8bdba8);
+  color:#10251a;font-size:15px;
+  box-shadow:0 5px 22px #78d99b2c;
+}
+.control-channel{padding-left:2px;gap:4px}
+.control-channel strong{font:650 12px var(--display);letter-spacing:.01em}
+.control-channel small{font-size:9px;color:#a5b5ab;letter-spacing:.03em}
+.control-row .video-icon{width:37px;height:37px;flex:none}
+.quick-panel,.more-menu{
+  right:14px;bottom:91px;
+  border:1px solid #c6f5d52c;border-radius:16px;
+  background:#0c1715f5;
+  box-shadow:0 18px 55px #000c;
+  backdrop-filter:blur(20px);
+}
+.quick-head{align-items:center;color:#f1f8f3;font:650 12px var(--display)}
+.quick-panel input{accent-color:#9ce6b5}
+.quick-panel>span{font-variant-numeric:tabular-nums}
+.more-menu{width:220px;padding:7px}
+.more-menu button{min-height:42px;gap:12px;padding:10px 12px}
+.more-menu button>span{font-size:11px}
+.player-meta{
+  margin-top:1px;padding:15px 5px 0;
+  border-top:1px solid #ffffff0d;
+}
+.player-logo{width:44px;height:44px;border:1px solid #ffffff1c;box-shadow:0 5px 16px #0003}
+.playing-copy strong{font:650 13px var(--display)}
+.playing-copy small{font-size:10px}
+.player-nav{gap:8px}
+.player-nav button{
+  width:38px;height:38px;border:1px solid #ffffff1c;
+  border-radius:12px;background:#ffffff08;
+  font-size:23px;transition:background .18s,border-color .18s,transform .18s;
+}
+.player-nav button:active{transform:scale(.94)}
+.status-line{
+  display:flex;align-items:center;gap:7px;
+  margin:11px 5px 1px;color:#9baea2;
+  font-size:10px;line-height:1.6;
+}
+.player-shell:fullscreen{
+  width:100vw;height:100vh;max-height:none;aspect-ratio:auto;
+  border:0;border-radius:0;background:#000;
+}
+.player-shell:fullscreen video{object-fit:contain}
+.player-shell:fullscreen .custom-controls{padding:65px 28px 25px}
+.player-shell:fullscreen .video-top-controls{top:22px;right:22px}
+.player-shell:fullscreen .control-main{width:46px;height:46px}
+.player-shell:fullscreen .video-icon{width:42px;height:42px}
+.player-shell:fullscreen .player-overlay strong{font-size:20px}
+.player-shell:fullscreen .player-overlay p{font-size:13px}
+.player-shell:fullscreen .quick-panel,.player-shell:fullscreen .more-menu{bottom:110px}
+.player-shell.is-loading .custom-controls{opacity:.55}
+@media(max-width:650px){
+ .player-section{padding:9px;border-radius:17px}
+ .player-heading{padding:1px 2px 11px}
+ .player-shell{aspect-ratio:16/9;max-height:none;border-radius:12px}
+ .video-top-controls{top:8px;right:8px;gap:6px}
+ .video-icon,.control-row .video-icon{width:32px;height:32px;border-radius:10px;font-size:14px}
+ .custom-controls{padding:35px 10px 10px}
+ .progress-row{margin-bottom:8px}
+ .control-row{gap:6px;min-height:35px}
+ .control-main{width:35px;height:35px;border-radius:12px}
+ .control-channel strong{font-size:10px}
+ .control-channel small{font-size:8px}
+ .player-meta{padding:11px 2px 0}
+ .player-logo{width:37px;height:37px}
+ .playing-copy strong{font-size:11px}
+ .playing-copy small{font-size:9px}
+ .player-nav button{width:33px;height:33px;border-radius:10px}
+ .quick-panel,.more-menu{right:8px;bottom:75px}
+ .player-shell:fullscreen .custom-controls{padding:55px 14px 16px}
+ .player-shell:fullscreen .video-top-controls{top:12px;right:12px}
+}
+@media(max-width:360px){
+ .control-row{gap:4px}
+ .control-row .video-icon{width:29px;height:29px}
+ .control-main{width:32px;height:32px}
+ .custom-controls{padding-left:8px;padding-right:8px}
+ .control-channel strong{font-size:9px}
+}
+@media(hover:none){
+ .video-icon:hover{transform:none}
+ .video-icon:active,.player-nav button:active{background:#b6f2c122}
+}
+@media(prefers-reduced-motion:reduce){
+ .video-icon,.control-main,.player-nav button{transition:none}
+}
