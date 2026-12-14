@@ -34,8 +34,8 @@
   <div class="player-heading"><div class="now-label"><i></i> NOW PLAYING</div><button class="text-btn" id="closePlayer">Close player ×</button></div>
   <div class="player-shell" id="playerShell">
    <video id="video" playsinline webkit-playsinline preload="none"></video>
-   <div class="player-overlay" id="placeholder"><div class="overlay-play">▶</div><strong id="overlayTitle">Connecting to channel</strong><p id="overlayMessage">Please wait while the stream loads.</p><button id="retry" class="retry-button">Try again</button></div>
-   <div class="video-top-controls"><span class="video-live"><i></i> LIVE</span><button class="video-icon" id="pipBtn" title="Picture in Picture">▣</button><button class="video-icon" id="fullscreenBtn" title="Fullscreen">⛶</button></div>
+   <div class="player-overlay" id="placeholder"><div class="loading-spinner hidden" id="loadingSpinner" aria-label="Loading"><span></span><span></span><span></span></div><div class="overlay-play">▶</div><strong id="overlayTitle">Connecting to channel</strong><p id="overlayMessage">Please wait while the stream loads.</p><button id="retry" class="retry-button">Try again</button></div>
+   <div class="video-top-controls"><button class="video-icon" id="pipBtn" title="Picture in Picture">▣</button><button class="video-icon" id="fullscreenBtn" title="Fullscreen">⛶</button></div>
    <div class="custom-controls" id="customControls">
     <div class="progress-row"><span id="liveClock">LIVE</span><div class="live-track"><i></i></div><button class="video-icon" id="muteBtn" title="Mute">🔊</button></div>
     <div class="control-row">
