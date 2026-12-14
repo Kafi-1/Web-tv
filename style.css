@@ -325,3 +325,26 @@ footer{margin-top:42px;padding:19px 3px;color:#7f9087}
 @media(prefers-reduced-motion:reduce){
  .video-icon,.control-main,.player-nav button{transition:none}
 }
+
+
+/* Player touch controls: auto-hide + audio mute feedback */
+.player-shell .video-top-controls,
+.player-shell .custom-controls{
+  transition:opacity .22s ease;
+}
+.player-shell.controls-hidden .video-top-controls,
+.player-shell.controls-hidden .custom-controls{
+  opacity:0;
+  pointer-events:none;
+}
+.player-shell #muteBtn.audio-muted{
+  color:#ff929a;
+  border-color:#ff687b99;
+  background:#48151fcf;
+  box-shadow:0 0 0 2px #ff657522,0 0 19px #ff536b99;
+}
+.player-shell #muteBtn.audio-on{
+  color:#c6f8d4;
+  border-color:#9ce6b599;
+  box-shadow:0 0 0 2px #9ce6b522,0 0 16px #8ce5ad70;
+}
