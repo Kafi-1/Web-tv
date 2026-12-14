@@ -3,8 +3,9 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <meta name="theme-color" content="#090d12">
-  <title>Kafi TV — Live Channels</title>
+  <meta name="theme-color" content="#080b12">
+  <meta name="description" content="Watch live TV channels on Kafi TV.">
+  <title>Kafi TV — Live Television</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Outfit:wght@500;600;700;800&display=swap" rel="stylesheet">
@@ -12,47 +13,57 @@
 </head>
 <body>
   <header class="topbar">
-    <a class="brand" href="#"><b>K</b><strong>KAFI<span>TV</span></strong></a>
-    <label class="search">⌕ <input id="search" type="search" placeholder="Search channels..." autocomplete="off"></label>
+    <a class="brand" href="#" aria-label="Kafi TV home">
+      <span class="brand-mark">K</span>
+      <span class="brand-name">KAFI<span>TV</span></span>
+    </a>
+    <div class="header-right">
+      <span class="header-live"><i></i> LIVE TV</span>
+      <label class="search"><span aria-hidden="true">⌕</span><input id="search" type="search" placeholder="Search channels" autocomplete="off" aria-label="Search channels"></label>
+    </div>
   </header>
 
-  <main class="content">
-    <section class="channels">
-      <div class="section-head">
-        <div><small>WATCH LIVE</small><h1 id="listTitle">All Channels</h1></div>
-        <span class="count" id="count">0 channels</span>
+  <main class="page">
+    <section class="player-section hidden" id="playerSection" aria-label="Video player">
+      <div class="player-topline">
+        <div class="now-label"><span class="live-dot"></span><span>NOW PLAYING</span></div>
+        <button class="close-player" id="closePlayer" type="button">Close player <span>×</span></button>
       </div>
-      <div class="filters" id="filters">
-        <button class="active" data-filter="All">All</button>
-        <button data-filter="News">News</button>
-        <button data-filter="Sports">Sports</button>
-        <button data-filter="Entertainment">Entertainment</button>
-        <button data-filter="Kids">Kids</button>
-        <button data-filter="Movies">Movies</button>
-      </div>
-      <div class="grid" id="grid"></div>
-      <div class="empty hidden" id="empty"><h3>No channels found</h3><p>Try another search or category.</p><button id="reset">Clear filters</button></div>
-    </section>
-
-    <section class="player-section hidden" id="playerSection">
-      <div class="section-head player-heading">
-        <div><small>NOW PLAYING</small><h2 id="playingTitle">Select a channel</h2></div>
-        <span class="live-badge">● LIVE</span>
-      </div>
-      <div class="player">
-        <video id="video" controls playsinline></video>
-        <div class="placeholder" id="placeholder"><div class="play-orbit">▶</div><b>Connecting to channel...</b><p>Playback will start when the stream is available.</p></div>
-        <div class="player-info">
-          <div class="playing"><i id="playerLogo">K</i><span><b id="playerName">Kafi TV</b><small id="playerCategory">Live channel</small></span></div>
-          <div class="player-buttons"><button id="prev" aria-label="Previous channel">‹</button><button id="next" aria-label="Next channel">›</button></div>
+      <div class="player-shell">
+        <video id="video" controls playsinline preload="none"></video>
+        <div class="player-overlay" id="placeholder">
+          <div class="overlay-play">▶</div>
+          <strong id="overlayTitle">Connecting to channel</strong>
+          <p id="overlayMessage">Please wait while the stream loads.</p>
+          <button id="retry" type="button" class="retry-button">Try again</button>
         </div>
       </div>
-      <p class="status">● <span id="status">Connecting to stream…</span></p>
+      <div class="player-details">
+        <div class="playing-channel">
+          <span class="player-logo" id="playerLogo">K</span>
+          <span class="playing-copy"><strong id="playingTitle">Select a channel</strong><small id="playingCategory">Live television</small></span>
+        </div>
+        <div class="player-controls">
+          <button id="prev" type="button" aria-label="Previous channel">‹</button>
+          <button id="next" type="button" aria-label="Next channel">›</button>
+        </div>
+      </div>
+      <p class="status-line" id="status" role="status">Select a channel to start watching.</p>
     </section>
-    <footer>© 2026 Kafi TV <span>Live television</span></footer>
+
+    <section class="channels-section">
+      <div class="section-heading">
+        <div><span class="eyebrow">YOUR CHANNEL GUIDE</span><h1>Live Channels</h1><p>Choose a channel and start watching.</p></div>
+        <span class="channel-count" id="count">13 channels</span>
+      </div>
+      <nav class="filters" id="filters" aria-label="Channel categories"></nav>
+      <div class="channel-grid" id="grid" aria-live="polite"></div>
+      <div class="empty-state hidden" id="empty"><div class="empty-icon">⌕</div><strong>No channels found</strong><p>Try another channel name or category.</p><button id="reset" type="button">Clear search and filters</button></div>
+    </section>
+    <footer><span>© 2026 Kafi TV</span><span>Live television, simply.</span></footer>
   </main>
 
-  <script src="https://cdn.jsdelivr.net/npm/hls.js@latest"></script>
+  <script src="https://cdn.jsdelivr.net/npm/hls.js@1.5.17/dist/hls.min.js"></script>
   <script src="app.js"></script>
 </body>
 </html>
