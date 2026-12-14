@@ -262,10 +262,26 @@ footer{margin-top:42px;padding:19px 3px;color:#7f9087}
   font-size:10px;line-height:1.6;
 }
 .player-shell:fullscreen{
-  width:100vw;height:100vh;max-height:none;aspect-ratio:auto;
-  border:0;border-radius:0;background:#000;
+  /* Keep the fullscreen player frame at true 16:9 and center it in the viewport. */
+  position:fixed;
+  inset:0;
+  width:min(100vw,177.7778vh);
+  height:min(100vh,56.25vw);
+  max-width:100vw;
+  max-height:100vh;
+  aspect-ratio:16/9;
+  margin:auto;
+  border:0;
+  border-radius:0;
+  background:#000;
+  overflow:hidden;
 }
-.player-shell:fullscreen video{object-fit:contain}
+.player-shell:fullscreen video{
+  width:100%;
+  height:100%;
+  aspect-ratio:16/9;
+  object-fit:contain;
+}
 .player-shell:fullscreen .custom-controls{padding:65px 28px 25px}
 .player-shell:fullscreen .video-top-controls{top:22px;right:22px}
 .player-shell:fullscreen .control-main{width:46px;height:46px}
