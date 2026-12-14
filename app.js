@@ -1,207 +1,58 @@
-// Kafi TV — channel metadata and stream URLs copied from Playlist.m3u.
-const channels = [
-  {id:'ananda-tv',name:'Ananda TV',category:'Entertainment',logo:'https://i.imgur.com/jkbo7Qe.png',stream:'https://iptv-nexus-xtream.bulutworks.workers.dev/play/402.m3u8'},
-  {id:'boishakhi-tv',name:'Boishakhi TV',category:'General',logo:'https://i.imgur.com/gxL05Y4.png',stream:'https://iptv-nexus-xtream.bulutworks.workers.dev/play/406.m3u8'},
-  {id:'channel-s',name:'Channel S',category:'Culture',logo:'https://www.channels.com.bd/storage/project_files/logo/2024-05-14a_n17156821814310.png',stream:'https://iptv-nexus-xtream.bulutworks.workers.dev/play/407.m3u8'},
-  {id:'ekushey-tv',name:'Ekushey TV',category:'News',logo:'https://i.imgur.com/lRpkGHj.png',stream:'https://iptv-nexus-xtream.bulutworks.workers.dev/play/411.m3u8'},
-  {id:'gazi-tv',name:'Gazi TV',category:'General',logo:'https://i.imgur.com/2Lzhiq6.png',stream:'https://iptv-nexus-xtream.bulutworks.workers.dev/play/412.m3u8'},
-  {id:'madani-channel-bangla',name:'Madani Channel Bangla',category:'Religious',logo:'https://i.imgur.com/vIJTVia.png',stream:'https://iptv-nexus-xtream.bulutworks.workers.dev/play/415.m3u8'},
-  {id:'matribhumi-tv',name:'Matribhumi TV',category:'Other',logo:'https://www.jagobd.com/wp-content/uploads/2024/10/matribhumi.jpg',stream:'https://iptv-nexus-xtream.bulutworks.workers.dev/play/416.m3u8'},
-  {id:'movie-bangla',name:'Movie Bangla',category:'Movies',logo:'https://www.jagobd.com/wp-content/uploads/2016/02/moviebangla.jpg?x50681',stream:'https://iptv-nexus-xtream.bulutworks.workers.dev/play/417.m3u8'},
-  {id:'my-tv',name:'My TV',category:'General',logo:'https://i.imgur.com/475qK5T.png',stream:'https://iptv-nexus-xtream.bulutworks.workers.dev/play/418.m3u8'},
-  {id:'rajdhani-tv',name:'Rajdhani TV',category:'General',logo:'https://i.imgur.com/MBm2gPz.jpeg',stream:'https://iptv-nexus-xtream.bulutworks.workers.dev/play/423.m3u8'},
-  {id:'t-sports',name:'T Sports',category:'Sports',logo:'https://i.imgur.com/2JzlorD.png',stream:'https://iptv-nexus-xtream.bulutworks.workers.dev/play/427.m3u8'},
-  {id:'vokta-tv',name:'Vokta TV',category:'General',logo:'https://i.imgur.com/szAGBCU.png',stream:'https://iptv-nexus-xtream.bulutworks.workers.dev/play/428.m3u8'},
-  {id:'m3u-world-4k',name:'M3U World 4K',category:'Documentary',logo:'https://i.imgur.com/9V6lrgV.png',stream:'https://iptv-nexus-xtream.bulutworks.workers.dev/play/10657.m3u8'}
-];
-
+// Kafi TV — playlist-driven IPTV interface. Channel data is loaded only from playlist.m3u.
 const $ = id => document.getElementById(id);
 const video = $('video');
-const state = {category:'All',query:'',selected:null,hls:null};
-const initials = name => name.split(/\s+/).slice(0,2).map(part => part[0] || '').join('').toUpperCase();
-
-function escapeHTML(value) {
-  return String(value).replace(/[&<>"']/g, char => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[char]));
-}
-function logoMarkup(channel, className) {
-  const fallback = initials(channel.name);
-  return `<span class="${className} logo-fallback">${escapeHTML(fallback)}</span>`;
-}
-function attachLogoFallback(img) {
-  img.addEventListener('error', () => {
-    const fallback = document.createElement('span');
-    fallback.className = 'logo-fallback';
-    fallback.textContent = img.dataset.fallback || 'TV';
-    img.replaceWith(fallback);
-  }, {once:true});
-}
-function categories() {
-  return ['All',...new Set(channels.map(channel => channel.category))];
-}
-function renderFilters() {
-  $('filters').innerHTML = categories().map(category =>
-    `<button type="button" data-filter="${escapeHTML(category)}" class="${state.category === category ? 'active' : ''}">${escapeHTML(category)}</button>`
-  ).join('');
-}
-function filteredChannels() {
-  const query = state.query.toLowerCase();
-  return channels.filter(channel =>
-    (state.category === 'All' || channel.category === state.category) &&
-    (!query || (channel.name+' '+channel.category).toLowerCase().includes(query))
-  );
-}
-function render() {
-  const items = filteredChannels();
-  $('grid').innerHTML = items.map(channel => `
-    <button class="channel-card ${state.selected === channel.id ? 'selected' : ''}" type="button" data-id="${channel.id}" aria-label="Play ${escapeHTML(channel.name)}">
-      <span class="channel-logo-wrap">
-        <img class="channel-logo" src="${escapeHTML(channel.logo)}" alt="${escapeHTML(channel.name)} logo" loading="lazy" decoding="async" referrerpolicy="no-referrer" data-fallback="${escapeHTML(initials(channel.name))}">
-      </span>
-      <span class="channel-copy"><strong>${escapeHTML(channel.name)}</strong><small>${escapeHTML(channel.category)}</small></span>
-      <span class="card-play" aria-hidden="true">▶</span>
-    </button>`
-  ).join('');
-  document.querySelectorAll('.channel-logo').forEach(attachLogoFallback);
-  $('count').textContent = items.length + (items.length === 1 ? ' channel' : ' channels');
-  $('grid').classList.toggle('hidden',items.length === 0);
-  $('empty').classList.toggle('hidden',items.length !== 0);
-}
-function setStatus(message) {
-  $('status').textContent = message;
-}
-function showOverlay(title,message,showRetry=true) {
-  $('overlayTitle').textContent = title;
-  $('overlayMessage').textContent = message;
-  $('placeholder').classList.remove('hidden');
-  $('retry').classList.toggle('hidden',!showRetry);
-}
-function stopStream() {
-  if (state.hls) { state.hls.destroy(); state.hls = null; }
-  video.pause();
-  video.removeAttribute('src');
-  video.load();
-}
-async function requestPlay() {
-  try {
-    await video.play();
-    setStatus('Playing live stream.');
-  } catch (error) {
-    setStatus('Stream loaded. Press the video play button to start.');
-    showOverlay('Ready to play','Tap the play button in the video controls.',false);
-  }
-}
-function playStream(url) {
-  showOverlay('Connecting to stream','Loading the channel stream. Please wait.');
-  setStatus('Connecting to stream…');
-  if (video.canPlayType('application/vnd.apple.mpegurl')) {
-    video.src = url;
-    video.load();
-    requestPlay();
-    return;
-  }
-  if (!window.Hls || !Hls.isSupported()) {
-    setStatus('This browser does not support HLS playback.');
-    showOverlay('Playback not supported','Try opening this website in an updated Chrome browser.',false);
-    return;
-  }
-  const hls = new Hls({enableWorker:true,lowLatencyMode:false,backBufferLength:30});
-  state.hls = hls;
-  hls.on(Hls.Events.MEDIA_ATTACHED,() => hls.loadSource(url));
-  hls.on(Hls.Events.MANIFEST_PARSED,() => {
-    setStatus('Stream loaded. Starting playback…');
-    requestPlay();
-  });
-  hls.on(Hls.Events.ERROR,(_,data) => {
-    if (!data.fatal) return;
-    if (data.type === Hls.ErrorTypes.NETWORK_ERROR) {
-      setStatus('Network/CORS error while loading stream. The stream server may block this website.');
-      showOverlay('Stream connection failed','Network or CORS restriction from the stream server.',true);
-    } else if (data.type === Hls.ErrorTypes.MEDIA_ERROR) {
-      setStatus('Media decoding error. Trying recovery…');
-      showOverlay('Recovering stream','The video format caused a decoding error.',false);
-      hls.recoverMediaError();
-    } else {
-      setStatus('Stream unavailable. Check whether the playlist source is online.');
-      showOverlay('Stream unavailable','The server did not provide a playable stream.',true);
-      hls.destroy();
-      state.hls = null;
-    }
-  });
-  hls.attachMedia(video);
-}
-function chooseChannel(id) {
-  const channel = channels.find(item => item.id === id);
-  if (!channel) return;
-  state.selected = id;
-  $('playerSection').classList.remove('hidden');
-  $('playingTitle').textContent = channel.name;
-  $('playingCategory').textContent = channel.category;
-  $('playerLogo').innerHTML = `<img src="${escapeHTML(channel.logo)}" alt="" referrerpolicy="no-referrer" data-fallback="${escapeHTML(initials(channel.name))}">`;
-  const playerImg = $('playerLogo').querySelector('img');
-  attachLogoFallback(playerImg);
-  stopStream();
-  playStream(channel.stream);
-  render();
-  $('playerSection').scrollIntoView({behavior:'smooth',block:'start'});
-}
-function setCategory(category) {
-  state.category = category;
-  renderFilters();
-  render();
-}
-$('grid').addEventListener('click',event => {
-  const card = event.target.closest('[data-id]');
-  if (card) chooseChannel(card.dataset.id);
-});
-$('filters').addEventListener('click',event => {
-  const button = event.target.closest('[data-filter]');
-  if (button) setCategory(button.dataset.filter);
-});
-$('search').addEventListener('input',event => {
-  state.query = event.target.value.trim();
-  render();
-});
-$('reset').addEventListener('click',() => {
-  state.query = '';
-  $('search').value = '';
-  setCategory('All');
-});
-$('closePlayer').addEventListener('click',() => {
-  stopStream();
-  state.selected = null;
-  $('playerSection').classList.add('hidden');
-  render();
-});
-$('retry').addEventListener('click',() => {
-  const channel = channels.find(item => item.id === state.selected);
-  if (!channel) return;
-  stopStream();
-  playStream(channel.stream);
-});
-function stepChannel(direction) {
-  const current = channels.findIndex(channel => channel.id === state.selected);
-  const next = current < 0 ? 0 : (current + direction + channels.length) % channels.length;
-  chooseChannel(channels[next].id);
-}
-$('prev').addEventListener('click',() => stepChannel(-1));
-$('next').addEventListener('click',() => stepChannel(1));
-video.addEventListener('playing',() => {
-  $('placeholder').classList.add('hidden');
-  setStatus('Playing live stream.');
-});
-video.addEventListener('waiting',() => setStatus('Buffering stream…'));
-video.addEventListener('error',() => {
-  if (!state.selected) return;
-  const code = video.error ? video.error.code : 0;
-  const messages = {
-    1:'Playback was interrupted.',
-    2:'Network error while downloading the stream. Check stream server/CORS.',
-    3:'The stream was received but could not be decoded.',
-    4:'This stream format or URL is not supported by the browser.'
-  };
-  const message = messages[code] || 'Playback failed. The stream may be offline or blocked.';
-  setStatus(message);
-  showOverlay('Unable to play channel',message,true);
-});
-renderFilters();
-render();
+const state = {channels:[],category:'All',query:'',selected:null,hls:null,view:'home',favorites:readStore('kafi-tv-favorites',[]),recent:readStore('kafi-tv-recent',[]),volume:Number(readStore('kafi-tv-volume',80)),brightness:Number(readStore('kafi-tv-brightness',100)),aspect:'contain'};
+function readStore(key,fallback){try{const value=localStorage.getItem(key);return value===null?fallback:JSON.parse(value)}catch{return fallback}}
+function writeStore(key,value){try{localStorage.setItem(key,JSON.stringify(value))}catch{}}
+function escapeHTML(value){return String(value??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function initials(name){return String(name||'TV').split(/\s+/).slice(0,2).map(x=>x[0]||'').join('').toUpperCase()}
+function parseAttributes(line){const attrs={};const re=/([\w-]+)="([^"]*)"/g;let match;while((match=re.exec(line)))attrs[match[1].toLowerCase()]=match[2];return attrs}
+function parseM3U(source){const lines=source.replace(/^\uFEFF/,'').split(/\r?\n/);const list=[];let pending=null;for(const raw of lines){const line=raw.trim();if(!line)continue;if(line.startsWith('#EXTINF:')){const comma=line.indexOf(',');const meta=comma>=0?line.slice(0,comma):line;const display=comma>=0?line.slice(comma+1).trim():'';const a=parseAttributes(meta);pending={id:a['tvg-id']||a['tvg-chno']||'channel-'+list.length,name:a['tvg-name']||display||'Unknown channel',category:a['group-title']||'Uncategorised',logo:a['tvg-logo']||'',number:a['tvg-chno']||'',country:a['tvg-country']||'',language:a['tvg-language']||'',stream:''};continue}if(line.startsWith('#'))continue;if(pending){try{const url=new URL(line,new URL('playlist.m3u',location.href));if(url.protocol==='http:'||url.protocol==='https:'){pending.stream=url.href;list.push(pending)}}catch{}pending=null}}return list}
+async function loadPlaylist(){$('count').textContent='Loading…';$('grid').innerHTML='<div class="loading-state">Loading channel guide…</div>';try{const response=await fetch('playlist.m3u?update='+Date.now(),{cache:'no-store'});if(!response.ok)throw new Error('Playlist request failed ('+response.status+')');const parsed=parseM3U(await response.text());if(!parsed.length)throw new Error('No valid channel entries found in playlist.m3u');state.channels=parsed;if(state.selected&&!state.channels.some(c=>c.id===state.selected)){stopStream();state.selected=null;$('playerSection').classList.add('hidden')}renderFilters();render();updateFavoriteCount()}catch(error){$('grid').innerHTML='';$('count').textContent='Unavailable';$('empty').classList.remove('hidden');$('emptyTitle').textContent='Playlist could not load';$('emptyMessage').textContent=error.message+' — check that playlist.m3u exists in the site root.';$('reset').classList.add('hidden')}}
+function categories(){return ['All',...new Set(state.channels.map(c=>c.category))]}
+function renderFilters(){const cats=state.view==='favorites'||state.view==='recent'?['All']:categories();$('filters').innerHTML=cats.map(c=>'<button type="button" data-filter="'+escapeHTML(c)+'" class="'+(state.category===c?'active':'')+'">'+escapeHTML(c)+'</button>').join('')}
+function sourceChannels(){if(state.view==='favorites')return state.channels.filter(c=>state.favorites.includes(c.id));if(state.view==='recent')return state.recent.map(id=>state.channels.find(c=>c.id===id)).filter(Boolean);return state.channels}
+function filteredChannels(){const query=state.query.toLowerCase();return sourceChannels().filter(c=>(state.category==='All'||c.category===state.category)&&(!query||(c.name+' '+c.category+' '+c.number).toLowerCase().includes(query)))}
+function logoHTML(channel,cls='channel-logo'){return channel.logo?'<img class="'+cls+'" src="'+escapeHTML(channel.logo)+'" alt="" loading="lazy" referrerpolicy="no-referrer" data-fallback="'+escapeHTML(initials(channel.name))+'">':'<span class="'+cls+' logo-fallback">'+escapeHTML(initials(channel.name))+'</span>'}
+function bindLogos(){document.querySelectorAll('img[data-fallback]').forEach(img=>{if(img.dataset.bound)return;img.dataset.bound='1';img.addEventListener('error',()=>{const span=document.createElement('span');span.className='logo-fallback';span.textContent=img.dataset.fallback;img.replaceWith(span)},{once:true})})}
+function render(){const items=filteredChannels();$('grid').innerHTML=items.map(c=>'<button class="channel-card '+(state.selected===c.id?'selected':'')+'" type="button" data-id="'+escapeHTML(c.id)+'"><span class="channel-logo-wrap">'+logoHTML(c)+'</span><span class="channel-copy"><strong>'+escapeHTML(c.name)+'</strong><small>'+escapeHTML(c.category)+(c.number?' · CH '+escapeHTML(c.number):'')+'</small></span><span class="card-side"><button class="favorite-btn '+(state.favorites.includes(c.id)?'is-fav':'')+'" data-fav="'+escapeHTML(c.id)+'" aria-label="Toggle favorite">'+(state.favorites.includes(c.id)?'♥':'♡')+'</button><span class="card-play">▶</span></span></button>').join('');bindLogos();$('count').textContent=items.length+' / '+state.channels.length+' channels';$('grid').classList.toggle('hidden',!items.length);$('empty').classList.toggle('hidden',!!items.length);$('emptyTitle').textContent=state.view==='favorites'?'No favourite channels':state.view==='recent'?'Nothing watched yet':'No channels found';$('emptyMessage').textContent=state.view==='favorites'?'Tap the heart on a channel to save it.':state.view==='recent'?'Your recently played channels will appear here.':'Try another channel name or category.';$('reset').classList.remove('hidden')}
+function setStatus(text){$('status').textContent=text}
+function showOverlay(title,message,retry=true){$('overlayTitle').textContent=title;$('overlayMessage').textContent=message;$('placeholder').classList.remove('hidden');$('retry').classList.toggle('hidden',!retry)}
+function stopStream(){if(state.hls){state.hls.destroy();state.hls=null}video.pause();video.removeAttribute('src');video.load()}
+async function startPlayback(){try{await video.play();$('placeholder').classList.add('hidden');setStatus('Playing live stream.')}catch{showOverlay('Ready to play','Tap the play control to start playback.',false);setStatus('Stream loaded. Tap play to start.')}}
+function playStream(url){showOverlay('Connecting to stream','Loading channel stream…');setStatus('Connecting…');video.style.filter='brightness('+state.brightness+'%)';video.volume=state.volume/100; if(video.canPlayType('application/vnd.apple.mpegurl')){video.src=url;video.load();startPlayback();return}if(!window.Hls||!Hls.isSupported()){showOverlay('HLS playback unavailable','Use an updated browser that supports HLS playback.',false);setStatus('This browser does not support HLS.');return}const hls=new Hls({enableWorker:true,lowLatencyMode:false,backBufferLength:30});state.hls=hls;hls.on(Hls.Events.MEDIA_ATTACHED,()=>hls.loadSource(url));hls.on(Hls.Events.MANIFEST_PARSED,startPlayback);hls.on(Hls.Events.ERROR,(_,d)=>{if(!d.fatal)return;if(d.type===Hls.ErrorTypes.MEDIA_ERROR){setStatus('Recovering media decoder…');hls.recoverMediaError()}else{showOverlay('Stream unavailable','Network, CORS or source-server error. Try reconnecting.');setStatus('Stream connection failed.');hls.destroy();state.hls=null}});hls.attachMedia(video)}
+function chooseChannel(id){const c=state.channels.find(x=>x.id===id);if(!c)return;state.selected=id;state.recent=[id,...state.recent.filter(x=>x!==id)].slice(0,15);writeStore('kafi-tv-recent',state.recent);$('playerSection').classList.remove('hidden');$('playingTitle').textContent=c.name;$('playingCategory').textContent=c.category+ (c.number?' · CH '+c.number:'');$('controlTitle').textContent=c.name;$('controlCategory').textContent=c.category;$('playerLogo').innerHTML=logoHTML(c,'');$('playerLogo').classList.toggle('logo-fallback',!c.logo);bindLogos();stopStream();playStream(c.stream);render();$('playerSection').scrollIntoView({behavior:'smooth',block:'start'})}
+function updateFavoriteCount(){$('favoriteCount').textContent=state.favorites.length}
+function toggleFavorite(id){state.favorites=state.favorites.includes(id)?state.favorites.filter(x=>x!==id):[...state.favorites,id];writeStore('kafi-tv-favorites',state.favorites);updateFavoriteCount();render()}
+function setView(view){state.view=view;state.category='All';$('listTitle').textContent=view==='favorites'?'Favorite Channels':view==='recent'?'Recently Watched':'Live Channels';$('listEyebrow').textContent=view==='favorites'?'YOUR COLLECTION':view==='recent'?'KEEP WATCHING':'BROWSE CHANNELS';$('listSubtitle').textContent=view==='favorites'?'Your saved channels in one place.':view==='recent'?'Jump back into a channel.':'Find something good to watch.';document.querySelectorAll('.nav-item[data-view]').forEach(b=>b.classList.toggle('active',b.dataset.view===view));renderFilters();render();closeDrawer()}
+function openDrawer(){$('drawer').classList.add('open');$('scrim').classList.remove('hidden')}
+function closeDrawer(){$('drawer').classList.remove('open');$('scrim').classList.add('hidden')}
+function openSettings(){$('settingsBackdrop').classList.remove('hidden');closeDrawer()}
+function closeSettings(){$('settingsBackdrop').classList.add('hidden')}
+function quickControl(kind){const isVolume=kind==='volume';$('quickTitle').textContent=isVolume?'Volume':'Brightness';$('quickSlider').min=isVolume?'0':'50';$('quickSlider').max=isVolume?'100':'150';$('quickSlider').value=isVolume?Math.round(video.volume*100):state.brightness;$('quickValue').textContent=$('quickSlider').value+'%';$('quickPanel').classList.remove('hidden');$('moreMenu').classList.add('hidden');$('quickPanel').dataset.kind=kind}
+function applyQuick(value){const kind=$('quickPanel').dataset.kind;if(kind==='volume'){video.volume=value/100;video.muted=value===0;$('muteBtn').textContent=value===0?'🔇':'🔊';state.volume=value;writeStore('kafi-tv-volume',value);$('defaultVolume').value=value;$('defaultVolumeValue').textContent=value+'%'}else{state.brightness=value;video.style.filter='brightness('+value+'%)';writeStore('kafi-tv-brightness',value);$('defaultBrightness').value=value;$('defaultBrightnessValue').textContent=value+'%'}$('quickValue').textContent=value+'%'}
+async function togglePiP(){try{if(document.pictureInPictureElement)await document.exitPictureInPicture();else if(document.pictureInPictureEnabled&&video.requestPictureInPicture)await video.requestPictureInPicture();else setStatus('Picture-in-Picture is not supported by this browser/device.')}catch(e){setStatus('Could not start Picture-in-Picture: '+e.message)}}
+function toggleFullscreen(){const target=$('playerShell');if(document.fullscreenElement)document.exitFullscreen?.();else if(target.requestFullscreen)target.requestFullscreen();else if(video.webkitEnterFullscreen)video.webkitEnterFullscreen()}
+function togglePlay(){if(video.paused)startPlayback();else video.pause()}
+function setAspect(){state.aspect=state.aspect==='contain'?'cover':state.aspect==='cover'?'fill':'contain';video.style.objectFit=state.aspect;const btn=$('moreMenu').querySelector('[data-action="aspect"]');btn.querySelector('span').textContent='Aspect ratio: '+state.aspect[0].toUpperCase()+state.aspect.slice(1)}
+function stepChannel(direction){const idx=state.channels.findIndex(c=>c.id===state.selected);const next=(idx+direction+state.channels.length)%state.channels.length;if(state.channels.length)chooseChannel(state.channels[next].id)}
+$('grid').addEventListener('click',e=>{const fav=e.target.closest('[data-fav]');if(fav){e.stopPropagation();toggleFavorite(fav.dataset.fav);return}const card=e.target.closest('[data-id]');if(card)chooseChannel(card.dataset.id)});
+$('filters').addEventListener('click',e=>{const b=e.target.closest('[data-filter]');if(b){state.category=b.dataset.filter;renderFilters();render()}});
+$('search').addEventListener('input',e=>{state.query=e.target.value.trim();render()});
+$('reset').addEventListener('click',()=>{state.query='';$('search').value='';state.category='All';renderFilters();render()});
+$('menuToggle').onclick=openDrawer;$('closeDrawer').onclick=closeDrawer;$('scrim').onclick=closeDrawer;$('homeLink').onclick=e=>{e.preventDefault();setView('home')};document.querySelectorAll('.nav-item[data-view]').forEach(b=>b.onclick=()=>setView(b.dataset.view));
+$('openSettings').onclick=openSettings;$('closeSettings').onclick=closeSettings;$('settingsBackdrop').onclick=e=>{if(e.target===$('settingsBackdrop'))closeSettings()};
+$('closePlayer').onclick=()=>{stopStream();state.selected=null;$('playerSection').classList.add('hidden');render()};
+$('retry').onclick=()=>{const c=state.channels.find(x=>x.id===state.selected);if(c){stopStream();playStream(c.stream)}};
+$('prev').onclick=()=>stepChannel(-1);$('next').onclick=()=>stepChannel(1);
+$('playPause').onclick=togglePlay;$('fullscreenBtn').onclick=toggleFullscreen;$('pipBtn').onclick=togglePiP;$('volumeBtn').onclick=()=>quickControl('volume');$('brightnessBtn').onclick=()=>quickControl('brightness');$('muteBtn').onclick=()=>{video.muted=!video.muted;$('muteBtn').textContent=video.muted?'🔇':'🔊'};
+$('moreBtn').onclick=()=>{$('moreMenu').classList.toggle('hidden');$('quickPanel').classList.add('hidden')};$('quickClose').onclick=()=>$('quickPanel').classList.add('hidden');$('quickSlider').oninput=e=>applyQuick(Number(e.target.value));
+$('moreMenu').addEventListener('click',e=>{const b=e.target.closest('[data-action]');if(!b)return;const a=b.dataset.action;if(a==='pip')togglePiP();if(a==='fullscreen')toggleFullscreen();if(a==='aspect')setAspect();if(a==='reload')$('retry').click();if(a==='settings')openSettings();$('moreMenu').classList.add('hidden')});
+$('headerSearch').onclick=()=>{$('search').focus();$('searchWrap').scrollIntoView({behavior:'smooth',block:'center'})};
+$('defaultVolume').oninput=e=>{state.volume=Number(e.target.value);$('defaultVolumeValue').textContent=state.volume+'%';video.volume=state.volume/100;writeStore('kafi-tv-volume',state.volume)};
+$('defaultBrightness').oninput=e=>{state.brightness=Number(e.target.value);$('defaultBrightnessValue').textContent=state.brightness+'%';video.style.filter='brightness('+state.brightness+'%)';writeStore('kafi-tv-brightness',state.brightness)};
+$('autoNext').checked=readStore('kafi-tv-auto-next',false);$('rememberVolume').checked=readStore('kafi-tv-remember-volume',true);$('autoNext').onchange=e=>writeStore('kafi-tv-auto-next',e.target.checked);$('rememberVolume').onchange=e=>writeStore('kafi-tv-remember-volume',e.target.checked);
+video.addEventListener('playing',()=>{$('placeholder').classList.add('hidden');$('playPause').textContent='Ⅱ';setStatus('Playing live stream.')});video.addEventListener('pause',()=>{$('playPause').textContent='▶'});video.addEventListener('waiting',()=>setStatus('Buffering stream…'));video.addEventListener('error',()=>{if(!state.selected)return;const msg='Stream playback failed. It may be offline or blocked by CORS.';showOverlay('Unable to play channel',msg);setStatus(msg)});
+let touchStart=null;const shell=$('playerShell');shell.addEventListener('touchstart',e=>{if(e.touches.length===1){const t=e.touches[0];touchStart={x:t.clientX,y:t.clientY,brightness:t.clientX<window.innerWidth/2}}},{passive:true});shell.addEventListener('touchmove',e=>{if(!touchStart||e.touches.length!==1)return;const t=e.touches[0],delta=(touchStart.y-t.clientY)/2;const value=Math.max(0,Math.min(100,Math.round((touchStart.brightness?state.brightness:video.volume*100)+delta)));if(touchStart.brightness){state.brightness=Math.max(50,Math.min(150,Math.round(100+delta)));video.style.filter='brightness('+state.brightness+'%)';$('gestureHint').textContent='☼ '+state.brightness+'%'}else{video.volume=value/100;state.volume=value;$('gestureHint').textContent='🔊 '+value+'%'}$('gestureHint').classList.remove('hidden')},{passive:true});shell.addEventListener('touchend',()=>{if(touchStart){if(touchStart.brightness)writeStore('kafi-tv-brightness',state.brightness);else writeStore('kafi-tv-volume',state.volume);setTimeout(()=>$('gestureHint').classList.add('hidden'),650)}touchStart=null},{passive:true});
+$('defaultVolume').value=state.volume;$('defaultVolumeValue').textContent=state.volume+'%';$('defaultBrightness').value=state.brightness;$('defaultBrightnessValue').textContent=state.brightness+'%';video.volume=state.volume/100;
+loadPlaylist();
