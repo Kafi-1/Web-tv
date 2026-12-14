@@ -18,7 +18,7 @@ const channels = [
 const $ = id => document.getElementById(id);
 const video = $('video');
 const state = {category:'All',query:'',selected:null,hls:null};
-const initials = name => name.split(/\\s+/).slice(0,2).map(part => part[0] || '').join('').toUpperCase();
+const initials = name => name.split(/\s+/).slice(0,2).map(part => part[0] || '').join('').toUpperCase();
 
 function escapeHTML(value) {
   return String(value).replace(/[&<>"']/g, char => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[char]));
