@@ -1,32 +1,4 @@
 #EXTM3U
-#EXTINF:-1 tvg-id="AnandaTV.bd" tvg-name="Ananda TV" tvg-logo="https://i.imgur.com/jkbo7Qe.png" tvg-country="BD" tvg-language="ben" tvg-chno="402" group-title="Entertainment",Ananda TV
-https://iptv-nexus-xtream.bulutworks.workers.dev/play/402.m3u8
-#EXTINF:-1 tvg-id="BoishakhiTV.bd" tvg-name="Boishakhi TV" tvg-logo="https://i.imgur.com/gxL05Y4.png" tvg-country="BD" tvg-language="ben" tvg-chno="406" group-title="General",Boishakhi TV
-https://iptv-nexus-xtream.bulutworks.workers.dev/play/406.m3u8
-#EXTINF:-1 tvg-id="ChannelS.bd" tvg-name="Channel S" tvg-logo="https://www.channels.com.bd/storage/project_files/logo/2024-05-14a_n17156821814310.png" tvg-country="BD" tvg-language="ben;eng" tvg-chno="407" group-title="Culture",Channel S
-https://iptv-nexus-xtream.bulutworks.workers.dev/play/407.m3u8
-#EXTINF:-1 tvg-id="EkusheyTV.bd" tvg-name="Ekushey TV" tvg-logo="https://i.imgur.com/lRpkGHj.png" tvg-country="BD" tvg-language="ben" tvg-chno="411" group-title="News",Ekushey TV
-https://iptv-nexus-xtream.bulutworks.workers.dev/play/411.m3u8
-#EXTINF:-1 tvg-id="GaziTV.bd" tvg-name="Gazi TV" tvg-logo="https://i.imgur.com/2Lzhiq6.png" tvg-country="BD" tvg-language="ben" tvg-chno="412" group-title="General",Gazi TV
-https://iptv-nexus-xtream.bulutworks.dev/play/412.m3u8
-#EXTINF:-1 tvg-id="MadaniChannelBangla.bd" tvg-name="Madani Channel Bangla" tvg-logo="https://i.imgur.com/vIJTVia.png" tvg-country="BD" tvg-language="ben" tvg-chno="415" group-title="Religious",Madani Channel Bangla
-https://iptv-nexus-xtream.bulutworks.dev/play/415.m3u8
-#EXTINF:-1 tvg-id="MatribhumiTV.bd" tvg-name="Matribhumi TV" tvg-logo="https://www.jagobd.com/wp-content/uploads/2024/10/matribhumi.jpg" tvg-country="BD" tvg-language="ben" tvg-chno="416" group-title="Other",Matribhumi TV
-https://iptv-nexus-xtream.bulutworks.dev/play/416.m3u8
-#EXTINF:-1 tvg-id="MovieBangla.bd" tvg-name="Movie Bangla" tvg-logo="https://www.jagobd.com/wp-content/uploads/2016/02/moviebangla.jpg?x50681" tvg-country="BD" tvg-language="ben" tvg-chno="417" group-title="Movies",Movie Bangla
-https://iptv-nexus-xtream.bulutworks.dev/play/417.m3u8
-#EXTINF:-1 tvg-id="MyTV.bd" tvg-name="My TV" tvg-logo="https://i.imgur.com/475qK5T.png" tvg-country="BD" tvg-language="ben" tvg-chno="418" group-title="General",My TV
-https://iptv-nexus-xtream.bulutworks.dev/play/418.m3u8
-#EXTINF:-1 tvg-id="RajdhaniTV.bd" tvg-name="Rajdhani TV" tvg-logo="https://i.imgur.com/MBm2gPz.jpeg" tvg-country="BD" tvg-language="ben" tvg-chno="423" group-title="General",Rajdhani TV
-https://iptv-nexus-xtream.bulutworks.dev/play/423.m3u8
-#EXTINF:-1 tvg-id="TSports.bd" tvg-name="T Sports" tvg-logo="https://i.imgur.com/2JzlorD.png" tvg-country="BD" tvg-language="ben" tvg-chno="427" group-title="Sports",T Sports
-https://iptv-nexus-xtream.bulutworks.dev/play/427.m3u8
-#EXTINF:-1 tvg-id="VoktaTV.bd" tvg-name="Vokta TV" tvg-logo="https://i.imgur.com/szAGBCU.png" tvg-country="BD" tvg-language="ben" tvg-chno="428" group-title="General",Vokta TV
-https://iptv-nexus-xtream.bulutworks.dev/play/428.m3u8
-#EXTINF:-1 tvg-id="M3UWorld4K.bd" tvg-name="M3U World 4K" tvg-logo="https://i.imgur.com/9V6lrgV.png" tvg-country="BD" tvg-language="ben" tvg-chno="10657" group-title="Documentary",M3U World 4K
-https://iptv-nexus-xtream.bulutworks.dev/play/10657.m3u8
-
-# Added channels — direct HLS sources
 #EXTINF:-1 tvg-id="AndPictureHD" tvg-name="AndPicture HD" group-title="Entertainment",AndPicture HD
 https://media.amarnet.net/AndPictureHD/index.m3u8
 #EXTINF:-1 tvg-id="ASportsHD" tvg-name="A Sports HD" group-title="Sports",A Sports HD
