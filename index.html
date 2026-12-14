@@ -1,9 +1,58 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#090d12"><title>Kafi TV — Live Television</title><link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Outfit:wght@500;600;700;800&display=swap" rel="stylesheet"><link rel="stylesheet" href="style.css"></head>
-<body><div class="shell"><aside class="sidebar" id="sidebar"><a class="brand" href="#"><b>K</b><strong>KAFI<span>TV</span></strong></a><small class="side-label">MENU</small><nav><button class="nav active" data-view="home">▦　Discover</button><button class="nav" data-view="live">●　Live TV</button><button class="nav" data-view="favorites">♡　My Favorites</button></nav><small class="side-label gap">BROWSE BY CATEGORY</small><nav id="sideCats"><button class="nav active" data-cat="All">◈　All Channels</button><button class="nav" data-cat="News">▤　News</button><button class="nav" data-cat="Sports">◉　Sports</button><button class="nav" data-cat="Entertainment">✦　Entertainment</button><button class="nav" data-cat="Kids">☺　Kids</button><button class="nav" data-cat="Movies">▣　Movies</button></nav><div class="side-bottom"><div class="promo"><i>✧</i><b>Your screen. Your choice.</b><p>Your favorite channels, organized in one place.</p></div><small>KAFI TV　•　VERSION 1.0</small></div></aside>
-<main><header class="topbar"><button class="mobile-menu" id="mobileMenu">☰</button><div class="crumb">Home　/　<strong id="crumb">Discover</strong></div><div class="actions"><label class="search">⌕ <input id="search" placeholder="Search channels..." type="search"></label><button class="bell">♧</button><div class="account"><button id="accountBtn"><i id="avatar">G</i><span><b id="userName">Guest</b><small id="userEmail">Not signed in</small></span>⌄</button><div class="menu hidden" id="accountMenu"><button id="loginOpen">↪　Sign in</button><button id="signupOpen">＋　Create account</button><button id="logout" class="hidden">⇥　Sign out</button></div></div></div></header>
-<div class="content"><section class="welcome"><div><small class="eyebrow">— YOUR ENTERTAINMENT HUB</small><h1>All your favorites.<br><em>One destination.</em></h1><p>Discover live channels and enjoy the moment.</p></div><span class="live-tag">●　LIVE TELEVISION</span></section>
-<section class="player-section"><div class="section-head"><div><small>NOW PLAYING</small><h2 id="playingTitle">Select a channel</h2></div><span class="live-badge">● LIVE</span></div><div class="player"><video id="video" controls playsinline></video><div class="placeholder" id="placeholder"><div class="play-orbit">▶</div><b>Your next favorite is waiting.</b><p>Select a channel below to start watching.</p></div><div class="player-info"><div class="playing"><i id="playerLogo">K</i><span><b id="playerName">Kafi TV Player</b><small id="playerCategory">Ready when you are</small></span></div><div><button id="prev">‹</button><button id="next">›</button><button id="favCurrent">♡</button></div></div></div><p class="status">● <span id="status">Choose a channel to begin playback.</span><small>Playback availability depends on the stream source.</small></p></section>
-<section class="channels"><div class="section-head"><div><small>EXPLORE</small><h2 id="listTitle">Popular channels</h2></div><div class="tools"><span id="count">0 channels</span><select id="sort"><option value="default">Recommended</option><option value="az">Name: A–Z</option></select></div></div><div class="filters" id="filters"><button class="active" data-filter="All">All channels</button><button data-filter="News">News</button><button data-filter="Sports">Sports</button><button data-filter="Entertainment">Entertainment</button><button data-filter="Kids">Kids</button><button data-filter="Movies">Movies</button></div><div class="grid" id="grid"></div><div class="empty hidden" id="empty"><h3>No channels found</h3><p>Try another search or category.</p><button id="reset">Clear filters</button></div></section><footer>© 2026 Kafi TV <span>Made for the big screen ✦</span></footer></div></main></div>
-<div class="backdrop hidden" id="modal"><section class="dialog"><button class="close" id="close">×</button><div class="brand modal-brand"><b>K</b><strong>KAFI<span>TV</span></strong></div><small class="eyebrow">WELCOME TO YOUR ENTERTAINMENT HUB</small><h2 id="authTitle">Welcome back.</h2><p id="authDesc">Sign in to keep your favorites close.</p><form id="authForm"><label id="nameWrap" class="hidden">Your name<input id="name" placeholder="Your name"></label><label>Email address<input id="email" type="email" required placeholder="you@example.com"></label><label>Password<input id="password" type="password" minlength="6" required placeholder="At least 6 characters"></label><p class="error" id="error"></p><button class="submit" id="submit">Sign in　→</button></form><p class="switch" id="switch">New to Kafi TV? <button>Create an account</button></p><small class="disclaimer">Demo mode only. This is not secure authentication; account data is stored in this browser.</small></section></div><div class="toast" id="toast"></div>
-<script src="https://cdn.jsdelivr.net/npm/hls.js@latest"></script><script src="app.js"></script></body></html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#090d12">
+  <title>Kafi TV — Live Channels</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Outfit:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#"><b>K</b><strong>KAFI<span>TV</span></strong></a>
+    <label class="search">⌕ <input id="search" type="search" placeholder="Search channels..." autocomplete="off"></label>
+  </header>
+
+  <main class="content">
+    <section class="channels">
+      <div class="section-head">
+        <div><small>WATCH LIVE</small><h1 id="listTitle">All Channels</h1></div>
+        <span class="count" id="count">0 channels</span>
+      </div>
+      <div class="filters" id="filters">
+        <button class="active" data-filter="All">All</button>
+        <button data-filter="News">News</button>
+        <button data-filter="Sports">Sports</button>
+        <button data-filter="Entertainment">Entertainment</button>
+        <button data-filter="Kids">Kids</button>
+        <button data-filter="Movies">Movies</button>
+      </div>
+      <div class="grid" id="grid"></div>
+      <div class="empty hidden" id="empty"><h3>No channels found</h3><p>Try another search or category.</p><button id="reset">Clear filters</button></div>
+    </section>
+
+    <section class="player-section hidden" id="playerSection">
+      <div class="section-head player-heading">
+        <div><small>NOW PLAYING</small><h2 id="playingTitle">Select a channel</h2></div>
+        <span class="live-badge">● LIVE</span>
+      </div>
+      <div class="player">
+        <video id="video" controls playsinline></video>
+        <div class="placeholder" id="placeholder"><div class="play-orbit">▶</div><b>Connecting to channel...</b><p>Playback will start when the stream is available.</p></div>
+        <div class="player-info">
+          <div class="playing"><i id="playerLogo">K</i><span><b id="playerName">Kafi TV</b><small id="playerCategory">Live channel</small></span></div>
+          <div class="player-buttons"><button id="prev" aria-label="Previous channel">‹</button><button id="next" aria-label="Next channel">›</button></div>
+        </div>
+      </div>
+      <p class="status">● <span id="status">Connecting to stream…</span></p>
+    </section>
+    <footer>© 2026 Kafi TV <span>Live television</span></footer>
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/hls.js@latest"></script>
+  <script src="app.js"></script>
+</body>
+</html>
