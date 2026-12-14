@@ -33,5 +33,5 @@ shell.addEventListener('touchmove',e=>{if(!touchStart||e.touches.length!==1)retu
 shell.addEventListener('touchcancel',()=>{touchStart=null;$('gestureHint').classList.add('hidden')},{passive:true});
 shell.addEventListener('touchend',()=>{if(touchStart){if(touchStart.brightness)writeStore('kafi-tv-brightness',state.brightness);else{if(readStore('kafi-tv-remember-volume',true))writeStore('kafi-tv-volume',state.volume);syncMuteButton()}if(touchStart.tapEligible&&!touchStart.moved&&Date.now()-touchStart.startedAt<350){lastTouchAt=Date.now();handlePlayerTap()}setTimeout(()=>$('gestureHint').classList.add('hidden'),650)}touchStart=null},{passive:true});
 
-$('defaultVolume').value=state.volume;$('defaultVolumeValue').textContent=state.volume+'%';$('defaultBrightness').value=state.brightness;$('defaultBrightnessValue').textContent=state.brightness+'%';video.volume=state.volume/100;
+$('defaultVolume').value=state.volume;$('defaultVolumeValue').textContent=state.volume+'%';$('defaultBrightness').value=state.brightness;$('defaultBrightnessValue').textContent=state.brightness+'%';video.volume=state.volume/100;syncMuteButton();
 loadPlaylist();
