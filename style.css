@@ -348,3 +348,21 @@ footer{margin-top:42px;padding:19px 3px;color:#7f9087}
   border-color:#9ce6b599;
   box-shadow:0 0 0 2px #9ce6b522,0 0 16px #8ce5ad70;
 }
+
+
+/* Player control visibility and mute feedback fix */
+.player-section.controls-hidden .player-meta,
+.player-section.controls-hidden .status-line{
+ opacity:0;visibility:hidden;pointer-events:none;max-height:0;margin-top:0;padding-top:0;overflow:hidden;
+}
+.player-section .player-meta,.player-section .status-line{
+ transition:opacity .22s ease,visibility .22s ease,max-height .22s ease;
+}
+.player-shell #muteBtn.audio-muted{
+ color:#fff;background:#d92e48;border-color:#ff7185;
+ box-shadow:0 0 0 3px #ff496833,0 0 12px 4px #ff4968cc;filter:brightness(1.15);
+}
+.player-shell #muteBtn.audio-on{
+ color:#eaffef;background:#176b43;border-color:#8df0b4;
+ box-shadow:0 0 0 3px #62e99b30,0 0 12px 3px #62e99b99;
+}
