@@ -1,24 +1,22 @@
-# Kafi TV — IPTV Frontend v1
+# Kafi TV — Live Television
 
-Responsive IPTV website frontend built with plain HTML, CSS and Vanilla JavaScript.
-
-## Files
-- index.html — app layout and login modal
-- style.css — responsive dark interface
-- app.js — channel UI, search, categories, favorites, demo account and HLS player integration
+A lightweight IPTV web interface built with HTML, CSS and Vanilla JavaScript.
 
 ## Features
-- Responsive desktop and mobile layout
-- Channel search, category filters and sorting
-- Favorites saved in browser localStorage
-- Demo login, signup and logout interface
-- HLS.js integration point (native HLS where supported)
+- Loads the 13 channels from the supplied `Playlist.m3u` data.
+- Displays channel name, category and logo URL from the playlist.
+- Search and category filters.
+- Responsive channel guide and on-demand player panel.
+- HLS.js playback with native HLS fallback.
+- Logo fallback initials and clearer playback/network error messages.
 
-## Run
-Open index.html in a browser or enable GitHub Pages for this repository.
+## Files
+- `index.html` — page structure and video player.
+- `style.css` — responsive interface.
+- `app.js` — playlist data, channel rendering and playback logic.
 
-## Important
-The included channels are placeholders and have no stream URLs. The login is frontend-only demo behavior; it is not secure authentication and must not be used to protect private content. No real passwords are stored.
+## Playback note
+Actual playback depends on the stream provider being online and allowing cross-origin (CORS) requests from this website. A website-side change cannot bypass restrictions imposed by the stream provider.
 
-## Next step
-Connect an authorized M3U or JSON playlist by mapping channel name, group/category and stream URL into the channel data array in app.js.
+## Deploy
+Enable GitHub Pages for the `main` branch and open the published site over HTTPS.
