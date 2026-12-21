@@ -50,6 +50,7 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:2px solid var(-
 .channel-card{position:relative;min-height:88px;padding:13px;border-radius:15px;background:var(--surface);border-color:#ffffff12;box-shadow:0 7px 20px #00000016;transition:transform .2s var(--ease),border-color .2s,background .2s,box-shadow .2s}
 .channel-card:after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;background:linear-gradient(120deg,#ffffff07,transparent 45%);opacity:0;transition:opacity .2s}
 .channel-card:hover,.channel-card.selected{transform:translateY(-3px);border-color:#a9edc16c;box-shadow:0 12px 28px #0004,0 0 0 1px #a9edc10b;background:linear-gradient(145deg,#192b25,#111c22)}
+.channel-card:focus-visible{outline:2px solid var(--mint);outline-offset:3px}
 .channel-card:hover:after,.channel-card.selected:after{opacity:1}
 .channel-logo-wrap{width:49px;height:49px;border-radius:12px;box-shadow:0 3px 12px #0002}
 .channel-copy strong{font-size:11px;letter-spacing:.01em}

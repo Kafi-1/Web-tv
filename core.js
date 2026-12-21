@@ -1,4 +1,4 @@
-// Kafi TV — playlist-driven IPTV interface. Channel data is loaded only from playlist.m3u.
+// Kafi TV — playlist-driven IPTV interface. Channel data is loaded from the remote playlist.
 const $ = id => document.getElementById(id);
 const video = $('video');
 const state = {channels:[],category:'All',query:'',selected:null,hls:null,view:'home',favorites:readStore('kafi-tv-favorites',[]),recent:readStore('kafi-tv-recent',[]),volume:clamp(Number(readStore('kafi-tv-volume',80)),0,100),brightness:clamp(Number(readStore('kafi-tv-brightness',100)),50,150),aspect:'contain',lastHlsErrorAt:0,playRequest:0,autoRetryTimer:null,autoRetryCount:0};
