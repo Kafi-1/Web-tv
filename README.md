@@ -3,7 +3,7 @@
 A responsive IPTV web app built with HTML, CSS and Vanilla JavaScript.
 
 ## Features
-- Loads channel data dynamically from `https://coffee.kafi-tv.xyz.ci/playlists.m3u`. Channel names, logos, categories, channel numbers and stream URLs are not hardcoded in JavaScript.
+- Loads channel data dynamically from `https://coffe.kafi-tv.xyz.ci/playlists.m3u`. Channel names, logos, categories, channel numbers and stream URLs are not hardcoded in JavaScript.
 - Search, category filters, favourites and recently watched channels.
 - Responsive home screen with a slide-out navigation menu.
 - HLS.js playback with native HLS fallback.
