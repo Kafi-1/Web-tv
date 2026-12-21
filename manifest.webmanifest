@@ -1,0 +1,27 @@
+{
+  "name": "KaFi TV — Live Television",
+  "short_name": "KaFi TV",
+  "description": "Premium live television. Watch your favourite channels instantly.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#070b10",
+  "theme_color": "#070b10",
+  "lang": "en",
+  "categories": ["entertainment", "multimedia"],
+  "icons": [
+    {
+      "src": "icons/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    },
+    {
+      "src": "icons/icon.svg",
+      "sizes": "512x512",
+      "type": "image/svg+xml",
+      "purpose": "maskable"
+    }
+  ]
+}

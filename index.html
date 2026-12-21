@@ -1,80 +1,241 @@
 <!doctype html>
 <html lang="en">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#080c12"><meta name="description" content="KaFi TV — Watch live television.">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,maximum-scale=5">
+<meta name="theme-color" content="#070b10">
+<meta name="color-scheme" content="dark">
+<meta name="description" content="KaFi TV — Premium live television. Watch your favourite channels instantly.">
+<meta name="application-name" content="KaFi TV">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="KaFi TV">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="format-detection" content="telephone=no">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdn.jsdelivr.net https://unpkg.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: https: blob:; media-src * blob:; connect-src 'self' https: http:; worker-src 'self' blob:; frame-ancestors 'none'; base-uri 'self'; form-action 'none'; object-src 'none'">
+<meta property="og:title" content="KaFi TV — Live Television">
+<meta property="og:description" content="Watch live TV channels with a clean, fast interface.">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary">
 <title>KaFi TV — Live Television</title>
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icons/icon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Outfit:wght@500;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
-<header class="topbar">
- <button class="icon-btn menu-toggle" id="menuToggle" aria-label="Open menu">☰</button>
- <a class="brand" href="#" id="homeLink"><span class="brand-mark">K</span><span class="brand-name">KaFi<span>TV</span></span></a>
- <div class="header-actions"><span class="header-live"><i></i> LIVE STREAMS</span><button class="icon-btn" id="headerSearch" aria-label="Search channels" title="Search channels">⌕</button></div>
-</header>
-<div class="scrim hidden" id="scrim"></div>
-<aside class="drawer" id="drawer" aria-label="Main menu">
- <div class="drawer-head"><div class="brand"><span class="brand-mark">K</span><span class="brand-name">KaFi<span>TV</span></span></div><button class="icon-btn" id="closeDrawer" aria-label="Close menu">×</button></div>
- <div class="drawer-caption">MENU</div>
- <button class="nav-item active" data-view="home"><span>⌂</span> Home</button>
- <button class="nav-item" data-view="favorites"><span>♡</span> Favorites <b id="favoriteCount">0</b></button>
- <button class="nav-item" data-view="recent"><span>◷</span> Recently Watched</button>
- <div class="drawer-caption">PREFERENCES</div>
- <button class="nav-item" id="openSettings"><span>⚙</span> Player Settings</button>
- <div class="drawer-foot">KaFi TV <small>Live television, simply.</small></div>
-</aside>
-<main class="page">
- <section class="hero" id="homeHero">
-  <div class="hero-copy"><span class="eyebrow">YOUR ENTERTAINMENT HUB</span><h1>Live TV, <em>your way.</em></h1><p>Find your favourites, tune in instantly, and make every screen your front row.</p><a class="hero-cta" href="#channelsSection">Explore channels <span aria-hidden="true">→</span></a></div>
-  <div class="hero-art"><span class="hero-orbit orbit-one"></span><span class="hero-orbit orbit-two"></span><span class="hero-screen">▶</span><span class="hero-live">ON AIR</span></div>
- </section>
- <section class="player-section hidden" id="playerSection">
-  <div class="player-heading"><div class="now-label"><i></i> NOW PLAYING</div><button class="text-btn" id="closePlayer">Close player ×</button></div>
-  <div class="player-shell" id="playerShell">
-   <video id="video" playsinline webkit-playsinline preload="none"></video>
-   <div class="player-overlay" id="placeholder"><div class="loading-spinner hidden" id="loadingSpinner" aria-label="Loading"><span></span><span></span><span></span></div><div class="overlay-play">▶</div><strong id="overlayTitle">Connecting to channel</strong><p id="overlayMessage">Please wait while the stream loads.</p><button id="retry" class="retry-button">Try again</button></div>
-   <div class="video-top-controls"><button class="video-icon" id="pipBtn" title="Picture in Picture">▣</button><button class="video-icon" id="fullscreenBtn" title="Fullscreen">⛶</button></div>
-   <div class="custom-controls" id="customControls">
-    <div class="progress-row"><div class="live-track"><i></i></div><button class="video-icon" id="muteBtn" title="Mute">🔊</button></div>
-    <div class="control-row">
-     <button class="control-main" id="playPause" aria-label="Play or pause">Ⅱ</button>
-     <div class="control-channel"><strong id="controlTitle">Select a channel</strong><small id="controlCategory">Live TV</small></div>
-     <button class="video-icon" id="volumeBtn" title="Volume">◖</button>
-     <button class="video-icon" id="brightnessBtn" title="Brightness">☼</button>
-     <button class="video-icon" id="moreBtn" title="More options">⋮</button>
-    </div>
-   </div>
-   <div class="quick-panel hidden" id="quickPanel"><div class="quick-head"><strong id="quickTitle">Volume</strong><button id="quickClose">×</button></div><input id="quickSlider" type="range" min="0" max="100" value="80"><span id="quickValue">80%</span></div>
-   <div class="more-menu hidden" id="moreMenu"><button data-action="pip">▣ <span>Picture in Picture</span></button><button data-action="fullscreen">⛶ <span>Fullscreen</span></button><button data-action="aspect">▭ <span>Aspect ratio: Contain</span></button><button data-action="reload">↻ <span>Reconnect stream</span></button><button data-action="settings">⚙ <span>Player settings</span></button></div>
-   <div class="gesture-hint hidden" id="gestureHint"></div>
+<a class="skip-link" href="#channelsSection">Skip to channels</a>
+
+<header class="topbar" role="banner">
+  <button class="icon-btn menu-toggle" id="menuToggle" aria-label="Open menu" aria-expanded="false" aria-controls="drawer">
+    <span class="ico-menu" aria-hidden="true"></span>
+  </button>
+  <a class="brand" href="#" id="homeLink" aria-label="KaFi TV Home">
+    <span class="brand-mark" aria-hidden="true">K</span>
+    <span class="brand-name">KaFi<span>TV</span></span>
+  </a>
+  <div class="header-actions">
+    <span class="live-pill" aria-hidden="true"><i></i> LIVE</span>
+    <button class="icon-btn" id="headerSearch" aria-label="Search channels" title="Search">
+      <span class="ico-search" aria-hidden="true"></span>
+    </button>
+    <button class="icon-btn hidden" id="installBtn" aria-label="Install app" title="Install KaFi TV">
+      <span class="ico-install" aria-hidden="true"></span>
+    </button>
   </div>
-  <div class="player-meta"><div class="playing-channel"><span class="player-logo" id="playerLogo">K</span><span class="playing-copy"><strong id="playingTitle">Select a channel</strong><small id="playingCategory">Live television</small></span></div><div class="player-nav"><button id="prev" aria-label="Previous channel">‹</button><button id="next" aria-label="Next channel">›</button></div></div>
-  <p class="status-line" id="status" role="status">Select a channel to start watching.</p>
- </section>
- <section class="channels-section" id="channelsSection">
-  <div class="section-heading"><div><span class="eyebrow" id="listEyebrow">BROWSE CHANNELS</span><h2 id="listTitle">Live Channels</h2><p id="listSubtitle">Find something good to watch.</p></div><span class="channel-count" id="count">Loading…</span></div>
-  <label class="search" id="searchWrap"><span>⌕</span><input id="search" type="search" placeholder="Search channels…" autocomplete="off" aria-label="Search channels"></label>
-  <nav class="filters" id="filters" aria-label="Channel categories"></nav>
-  <div class="channel-grid" id="grid" aria-live="polite"></div>
-  <div class="empty-state hidden" id="empty"><div class="empty-icon">⌕</div><strong id="emptyTitle">No channels found</strong><p id="emptyMessage">Try another channel name or category.</p><button id="reset">Clear filters</button></div>
- </section>
- <footer><span>© 2026 KaFi TV</span><span>Made for live entertainment.</span></footer>
+</header>
+
+<div class="scrim hidden" id="scrim" aria-hidden="true"></div>
+
+<aside class="drawer" id="drawer" role="navigation" aria-label="Main menu">
+  <div class="drawer-head">
+    <div class="brand">
+      <span class="brand-mark" aria-hidden="true">K</span>
+      <span class="brand-name">KaFi<span>TV</span></span>
+    </div>
+    <button class="icon-btn" id="closeDrawer" aria-label="Close menu">
+      <span class="ico-close" aria-hidden="true"></span>
+    </button>
+  </div>
+  <div class="drawer-caption">MENU</div>
+  <button class="nav-item active" data-view="home">Home</button>
+  <button class="nav-item" data-view="favorites">Favorites <b id="favoriteCount">0</b></button>
+  <button class="nav-item" data-view="recent">Recently Watched</button>
+  <div class="drawer-caption">PREFERENCES</div>
+  <button class="nav-item" id="openSettings">Player Settings</button>
+  <div class="drawer-foot">
+    <strong>KaFi TV</strong>
+    <small>Live television, simply.</small>
+  </div>
+</aside>
+
+<main class="page" id="main">
+  <section class="hero" id="homeHero" aria-labelledby="heroTitle">
+    <div class="hero-copy">
+      <span class="eyebrow">YOUR ENTERTAINMENT HUB</span>
+      <h1 id="heroTitle">Live TV, <em>your way.</em></h1>
+      <p>Find your favourites, tune in instantly, and make every screen your front row.</p>
+      <a class="hero-cta" href="#channelsSection">Explore channels</a>
+    </div>
+    <div class="hero-art" aria-hidden="true">
+      <span class="hero-orbit orbit-one"></span>
+      <span class="hero-orbit orbit-two"></span>
+      <span class="hero-screen"></span>
+      <span class="hero-live">ON AIR</span>
+    </div>
+  </section>
+
+  <section class="player-section hidden" id="playerSection" aria-label="Video player">
+    <div class="player-heading">
+      <div class="now-label"><i></i> NOW PLAYING</div>
+      <button class="text-btn" id="closePlayer">Close</button>
+    </div>
+    <div class="player-shell" id="playerShell">
+      <video id="video" playsinline webkit-playsinline preload="none"></video>
+      <div class="player-overlay" id="placeholder">
+        <div class="loading-spinner hidden" id="loadingSpinner" aria-label="Loading" aria-hidden="true">
+          <span></span><span></span><span></span>
+        </div>
+        <div class="overlay-play" aria-hidden="true"></div>
+        <strong id="overlayTitle">Connecting to channel</strong>
+        <p id="overlayMessage">Please wait while the stream loads.</p>
+        <button id="retry" class="retry-button">Try again</button>
+      </div>
+      <div class="video-top-controls">
+        <button class="video-icon" id="pipBtn" title="Picture in Picture" aria-label="Picture in Picture">PiP</button>
+        <button class="video-icon" id="fullscreenBtn" title="Fullscreen" aria-label="Fullscreen">Full</button>
+      </div>
+      <div class="custom-controls" id="customControls">
+        <div class="progress-row">
+          <div class="live-track"><i></i> LIVE</div>
+          <button class="video-icon" id="muteBtn" title="Mute" aria-label="Mute">Mute</button>
+        </div>
+        <div class="control-row">
+          <button class="control-main" id="playPause" aria-label="Play or pause">Pause</button>
+          <div class="control-channel">
+            <strong id="controlTitle">Select a channel</strong>
+            <small id="controlCategory">Live TV</small>
+          </div>
+          <button class="video-icon" id="volumeBtn" title="Volume" aria-label="Volume">Vol</button>
+          <button class="video-icon" id="brightnessBtn" title="Brightness" aria-label="Brightness">Bright</button>
+          <button class="video-icon" id="moreBtn" title="More options" aria-label="More options">More</button>
+        </div>
+      </div>
+      <div class="quick-panel hidden" id="quickPanel">
+        <div class="quick-head">
+          <strong id="quickTitle">Volume</strong>
+          <button id="quickClose" aria-label="Close">Close</button>
+        </div>
+        <input id="quickSlider" type="range" min="0" max="100" value="80" aria-valuemin="0" aria-valuemax="100">
+        <span id="quickValue">80%</span>
+      </div>
+      <div class="more-menu hidden" id="moreMenu" role="menu">
+        <button data-action="pip" role="menuitem"><span>Picture in Picture</span></button>
+        <button data-action="fullscreen" role="menuitem"><span>Fullscreen</span></button>
+        <button data-action="aspect" role="menuitem"><span>Aspect ratio: Contain</span></button>
+        <button data-action="reload" role="menuitem"><span>Reconnect stream</span></button>
+        <button data-action="settings" role="menuitem"><span>Player settings</span></button>
+      </div>
+      <div class="gesture-hint hidden" id="gestureHint" aria-live="polite"></div>
+    </div>
+    <div class="player-meta">
+      <div class="playing-channel">
+        <span class="player-logo" id="playerLogo">K</span>
+        <span class="playing-copy">
+          <strong id="playingTitle">Select a channel</strong>
+          <small id="playingCategory">Live television</small>
+        </span>
+      </div>
+      <div class="player-nav">
+        <button id="prev" aria-label="Previous channel">Prev</button>
+        <button id="next" aria-label="Next channel">Next</button>
+      </div>
+    </div>
+    <p class="status-line" id="status" role="status">Select a channel to start watching.</p>
+  </section>
+
+  <section class="channels-section" id="channelsSection" aria-labelledby="listTitle">
+    <div class="section-heading">
+      <div>
+        <span class="eyebrow" id="listEyebrow">BROWSE CHANNELS</span>
+        <h2 id="listTitle">Live Channels</h2>
+        <p id="listSubtitle">Find something good to watch.</p>
+      </div>
+      <span class="channel-count" id="count">Loading…</span>
+    </div>
+    <label class="search" id="searchWrap">
+      <span class="ico-search" aria-hidden="true"></span>
+      <input id="search" type="search" placeholder="Search channels…" autocomplete="off" aria-label="Search channels" enterkeyhint="search">
+    </label>
+    <nav class="filters" id="filters" aria-label="Channel categories"></nav>
+    <div class="channel-grid" id="grid" aria-live="polite"></div>
+    <div class="empty-state hidden" id="empty">
+      <strong id="emptyTitle">No channels found</strong>
+      <p id="emptyMessage">Try another channel name or category.</p>
+      <button id="reset" type="button">Clear filters</button>
+    </div>
+  </section>
+
+  <footer>
+    <span>© 2026 KaFi TV</span>
+    <span>Made for live entertainment.</span>
+  </footer>
 </main>
-<div class="modal-backdrop hidden" id="settingsBackdrop"><section class="settings-modal" role="dialog" aria-modal="true" aria-labelledby="settingsTitle">
- <div class="modal-head"><div><span class="eyebrow">PERSONALISE</span><h2 id="settingsTitle">Player settings</h2></div><button class="icon-btn" id="closeSettings">×</button></div>
- <div class="setting-row"><div><strong>Default volume</strong><small>Set playback volume</small></div><input id="defaultVolume" type="range" min="0" max="100" value="80"><b id="defaultVolumeValue">80%</b></div>
- <div class="setting-row"><div><strong>Default brightness</strong><small>Video brightness level</small></div><input id="defaultBrightness" type="range" min="50" max="150" value="100"><b id="defaultBrightnessValue">100%</b></div>
- <div class="setting-row"><div><strong>Autoplay next channel</strong><small>Play the next channel when a stream ends</small></div><label class="switch"><input id="autoNext" type="checkbox"><span></span></label></div>
- <div class="setting-row"><div><strong>Remember last volume</strong><small>Keep your volume preference</small></div><label class="switch"><input id="rememberVolume" type="checkbox" checked><span></span></label></div>
- <p class="settings-note">Brightness adjusts the video image only. Picture-in-Picture availability depends on your browser and device.</p>
- </section></div>
+
+<div class="modal-backdrop hidden" id="settingsBackdrop">
+  <section class="settings-modal" role="dialog" aria-modal="true" aria-labelledby="settingsTitle">
+    <div class="modal-head">
+      <div>
+        <span class="eyebrow">PERSONALISE</span>
+        <h2 id="settingsTitle">Player settings</h2>
+      </div>
+      <button class="icon-btn" id="closeSettings" aria-label="Close settings">
+        <span class="ico-close" aria-hidden="true"></span>
+      </button>
+    </div>
+    <div class="setting-row">
+      <div>
+        <strong>Default volume</strong>
+        <small>Set playback volume</small>
+      </div>
+      <input id="defaultVolume" type="range" min="0" max="100" value="80" aria-valuemin="0" aria-valuemax="100">
+      <b id="defaultVolumeValue">80%</b>
+    </div>
+    <div class="setting-row">
+      <div>
+        <strong>Default brightness</strong>
+        <small>Video brightness level</small>
+      </div>
+      <input id="defaultBrightness" type="range" min="50" max="150" value="100" aria-valuemin="50" aria-valuemax="150">
+      <b id="defaultBrightnessValue">100%</b>
+    </div>
+    <div class="setting-row">
+      <div>
+        <strong>Autoplay next channel</strong>
+        <small>Play the next channel when a stream ends</small>
+      </div>
+      <label class="switch"><input id="autoNext" type="checkbox" aria-label="Autoplay next channel"><span></span></label>
+    </div>
+    <div class="setting-row">
+      <div>
+        <strong>Remember last volume</strong>
+        <small>Keep your volume preference</small>
+      </div>
+      <label class="switch"><input id="rememberVolume" type="checkbox" checked aria-label="Remember last volume"><span></span></label>
+    </div>
+    <p class="settings-note">Brightness adjusts the video image only. Picture-in-Picture depends on your browser. Playlist tokens refresh automatically every few minutes.</p>
+  </section>
+</div>
+
 <script src="https://cdn.jsdelivr.net/npm/hls.js@1.5.17/dist/hls.min.js" onerror="this.onerror=null;var s=document.createElement('script');s.src='https://unpkg.com/hls.js@1.5.17/dist/hls.min.js';document.head.appendChild(s)"></script>
 <script src="core.js"></script>
-<script src="playlist.js?v=20261221"></script>
+<script src="playlist.js"></script>
 <script src="player-hls.js"></script>
 <script src="channels.js"></script>
 <script src="player-controls.js"></script>
 <script src="app.js"></script>
-</body></html>
+</body>
+</html>
